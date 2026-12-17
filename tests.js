@@ -106,6 +106,8 @@ for (let i = 0; i < LEVELS.length; i++) {
   const lp = createPlayer(lvl);
   const lm = createMechanicsState(lvl);
   assert(lp.x === lvl.waypoints[0].x && lm.wheels.length >= 2 && lm.bridges.length >= 1, `Level ${lvl.id} (${lvl.name}) initializes cleanly`);
+  const fwp = lvl.waypoints[lvl.waypoints.length - 1];
+  assert(isAtFinishGate(fwp.x, fwp.y, lvl), `Level ${lvl.id} finish gate reachable at final waypoint`);
 }
 
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
