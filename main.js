@@ -159,8 +159,14 @@ function renderLevelGrid() {
     if (idx === state.levelIndex) btn.classList.add("is-selected");
     if (campaign.completed.includes(idx)) btn.classList.add("is-completed");
     const unlocked = idx <= campaign.highestUnlocked;
+    const best = campaign.bestTimes ? campaign.bestTimes[idx] : undefined;
     btn.disabled = !unlocked;
-    btn.textContent = unlocked ? `L${lvl.id}` : `L${lvl.id} 🔒`;
+    btn.textContent = unlocked
+      ? best !== undefined
+        ? `L${lvl.id} • ${best}s`
+        : `L${lvl.id}`
+      : `L${lvl.id} 🔒`;
+    btn.title = `Level ${lvl.id}: ${lvl.name}`;
     if (unlocked) {
       btn.addEventListener("click", () => {
         state.levelIndex = idx;
