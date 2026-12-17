@@ -5,6 +5,7 @@ export const LEVELS = [
   {
     id: 1,
     name: "First Alignment",
+    accentColor: "#9cb4e8",
     width: 78,
     timeLimit: null,
     waypoints: [
@@ -34,6 +35,7 @@ export const LEVELS = [
   {
     id: 2,
     name: "Polarity Shift",
+    accentColor: "#7ec8c8",
     width: 74,
     timeLimit: null,
     waypoints: [
@@ -63,6 +65,7 @@ export const LEVELS = [
   {
     id: 3,
     name: "Shattered Quarry",
+    accentColor: "#d4a359",
     width: 70,
     timeLimit: null,
     waypoints: [
@@ -92,6 +95,7 @@ export const LEVELS = [
   {
     id: 4,
     name: "Celestial Rush",
+    accentColor: "#e07a5f",
     width: 70,
     timeLimit: 50,
     waypoints: [
@@ -121,6 +125,7 @@ export const LEVELS = [
   {
     id: 5,
     name: "Final Eclipse",
+    accentColor: "#b88ce8",
     width: 68,
     timeLimit: 65,
     waypoints: [
