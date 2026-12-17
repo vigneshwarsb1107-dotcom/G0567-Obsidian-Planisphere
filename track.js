@@ -127,7 +127,7 @@ export const LEVELS = [
     name: "Final Eclipse",
     accentColor: "#b88ce8",
     width: 68,
-    timeLimit: 65,
+    timeLimit: 70,
     waypoints: [
       { x: 110, y: 430 },
       { x: 110, y: 120 },
