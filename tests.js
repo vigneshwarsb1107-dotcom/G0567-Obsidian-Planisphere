@@ -158,6 +158,13 @@ pBridge.y = bTarget.y;
 updatePlayer(pBridge, { up: true, down: false, left: false, right: false }, 1 / 60, l1, [{ ...bTarget, state: "inactive" }]);
 assert(pBridge.x !== bTarget.x || pBridge.y !== bTarget.y, "Inactive bridge pushes player out of gap");
 
+// 13. Active bridge allows traversal
+const pActiveB = createPlayer(l1);
+pActiveB.x = bTarget.x;
+pActiveB.y = bTarget.y;
+updatePlayer(pActiveB, { up: false, down: false, left: false, right: false }, 1 / 60, l1, [{ ...bTarget, state: "active" }]);
+assert(approx(pActiveB.x, bTarget.x, 1) && approx(pActiveB.y, bTarget.y, 1), "Active bridge allows player traversal");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
