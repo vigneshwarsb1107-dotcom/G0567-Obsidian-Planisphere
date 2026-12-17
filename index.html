@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian Planisphere — G0567</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-frame" aria-label="Obsidian Planisphere">
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-title">OBSIDIAN PLANISPHERE</span>
+          <span class="hud-tag" id="hud-level">LEVEL 1</span>
+        </div>
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span class="metric-label">SPEED</span>
+            <span class="metric-value" id="hud-speed">0</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">PROGRESS</span>
+            <span class="metric-value" id="hud-progress">0%</span>
+          </div>
+          <div class="metric-pill">
+            <span class="metric-label">OBJECTIVE</span>
+            <span class="metric-value" id="hud-objective">Reach Finish Gate</span>
+          </div>
+          <button type="button" id="btn-mute" class="btn-mute" aria-pressed="false">SOUND: ON</button>
+        </div>
+      </header>
+
+      <div class="canvas-stage">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Obsidian Planisphere racing canvas"></canvas>
+
+        <div id="state-overlay" class="state-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+          <div class="overlay-card">
+            <p class="overlay-kicker" id="overlay-kicker">CELESTIAL RACING • PHASE 1</p>
+            <h1 class="overlay-title" id="overlay-title">OBSIDIAN PLANISPHERE</h1>
+            <p class="overlay-desc" id="overlay-desc">
+              Pilot the astrolabe craft across the obsidian stone course and cross the celestial finish gate.
+            </p>
+
+            <div id="menu-guide" class="menu-guide">
+              <div class="guide-block">
+                <h2>How to Play</h2>
+                <p>Accelerate through the etched stone circuit, stay within the metallic track boundaries, and reach the finish gate.</p>
+              </div>
+              <div class="guide-block">
+                <h2>Controls</h2>
+                <ul>
+                  <li><span>W / ↑</span> Accelerate</li>
+                  <li><span>S / ↓</span> Brake / Reverse</li>
+                  <li><span>A D / ← →</span> Steer</li>
+                  <li><span>Space / R</span> Pause / Restart</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="level-select-grid" class="level-select-grid"></div>
+
+            <div class="overlay-actions">
+              <button type="button" id="btn-primary" class="btn btn-primary">PLAY</button>
+              <button type="button" id="btn-secondary" class="btn btn-secondary" hidden>MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

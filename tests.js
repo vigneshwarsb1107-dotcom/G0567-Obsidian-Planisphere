@@ -1,0 +1,114 @@
+import { LEVELS, getClosestTrackPoint, isAtFinishGate } from "./track.js";
+import { createPlayer, updatePlayer } from "./player.js";
+import {
+  normalizeRad,
+  shortestAngleDiffRad,
+  createMechanicsState,
+  findNearbyWheel,
+  rotateNearbyWheel,
+  checkBridgeRequirements,
+  updateMechanics,
+} from "./mechanics.js";
+
+let passed = 0;
+let failed = 0;
+
+function assert(cond, msg) {
+  if (cond) {
+    passed++;
+  } else {
+    failed++;
+    print(`FAIL: ${msg}`);
+  }
+}
+
+function approx(a, b, eps = 1e-6) {
+  return Math.abs(a - b) <= eps;
+}
+
+// 1. Track & Levels
+assert(LEVELS.length === 5, "Campaign has exactly 5 levels");
+const l1 = LEVELS[0];
+const startPt = getClosestTrackPoint(l1.waypoints[0].x, l1.waypoints[0].y, l1);
+assert(approx(startPt.distance, 0) && approx(startPt.progress, 0), "Start waypoint projects to distance 0, progress 0");
+const endWp = l1.waypoints[l1.waypoints.length - 1];
+assert(isAtFinishGate(endWp.x, endWp.y, l1), "Finish gate detects player at final waypoint");
+assert(!isAtFinishGate(l1.waypoints[0].x, l1.waypoints[0].y, l1), "Start position is not at finish gate");
+
+// 2. Player Movement & Track Boundaries
+const p = createPlayer(l1);
+assert(p.speed === 0 && p.progress === 0 && !p.finished, "Player initializes at rest");
+for (let i = 0; i < 20; i++) {
+  updatePlayer(p, { up: true, down: false, left: false, right: false }, 1 / 60, l1, []);
+}
+assert(p.speed > 0 && p.y < l1.waypoints[0].y, "Player accelerates forward along track");
+
+// Boundary clamping
+const pBound = createPlayer(l1);
+pBound.x = -500;
+updatePlayer(pBound, { up: false, down: false, left: false, right: false }, 1 / 60, l1, []);
+const closestAfter = getClosestTrackPoint(pBound.x, pBound.y, l1);
+assert(closestAfter.distance <= l1.width / 2 - pBound.radius + 1e-4, "Track boundary clamps out-of-bounds player");
+
+// 3. Star-Wheel Rotation & Alignment
+const mech = createMechanicsState(l1);
+assert(mech.wheels.length === 2 && mech.bridges.length === 1, "Level 1 mechanics initialize");
+assert(findNearbyWheel(mech, 0, 0) === null, "No nearby wheel far from track");
+
+const w1 = mech.wheels[0];
+assert(rotateNearbyWheel(mech, w1.x, w1.y, -1), "CCW rotation succeeds near w1");
+assert(rotateNearbyWheel(mech, w1.x, w1.y, -1), "Second CCW rotation aligns w1 to target 0");
+assert(w1.aligned === true, "w1 locks when aligned within tolerance");
+assert(!rotateNearbyWheel(mech, w1.x, w1.y, 1), "Aligned wheel ignores further rotation");
+
+// 4. Polarity Matching & Bridge Activation
+const w2 = mech.wheels[1];
+const wheelsById = { w1, w2 };
+assert(!checkBridgeRequirements(mech.bridges[0], wheelsById), "Bridge inactive when only w1 is aligned");
+
+// Align w2 (from PI to 0 takes 4 steps of PI/4)
+for (let i = 0; i < 4; i++) rotateNearbyWheel(mech, w2.x, w2.y, 1);
+assert(w2.aligned === true, "w2 aligns to target");
+assert(checkBridgeRequirements(mech.bridges[0], wheelsById), "Opposite polarity (+ and -) activates bridge");
+
+// Same polarity rejection
+w2.polarity = "+";
+assert(!checkBridgeRequirements(mech.bridges[0], wheelsById), "Same polarity (+ and +) does not activate bridge");
+w2.polarity = "-";
+
+// Bridge transition & inactive collision
+const b1 = mech.bridges[0];
+assert(b1.state === "inactive", "Bridge starts inactive");
+for (let i = 0; i < 40; i++) updateMechanics(mech, p, 1 / 60);
+assert(b1.state === "active" && approx(b1.progress, 1), "Bridge transitions to active when requirements met");
+
+// 5. Lateral grip, substepping & timed bridge decay
+const p30 = createPlayer(l1);
+const p60 = createPlayer(l1);
+for (let i = 0; i < 15; i++) updatePlayer(p30, { up: true, down: false, left: false, right: true }, 1 / 30, l1, []);
+for (let i = 0; i < 30; i++) updatePlayer(p60, { up: true, down: false, left: false, right: true }, 1 / 60, l1, []);
+assert(approx(p30.x, p60.x, 1.5) && approx(p30.y, p60.y, 1.5), "Substepping keeps 30fps and 60fps trajectories consistent");
+
+// Timed bridge decay
+const decayTrack = {
+  ...l1,
+  bridges: [{ id: "bd", x: 830, y: 285, width: 82, height: 82, requiredWheels: ["w1", "w2"], decaySeconds: 0.2 }],
+};
+const decayMech = createMechanicsState(decayTrack);
+decayMech.wheels[0].aligned = true;
+decayMech.wheels[1].aligned = true;
+for (let i = 0; i < 50; i++) updateMechanics(decayMech, p, 1 / 60);
+assert(decayMech.bridges[0].state === "inactive", "Timed bridge decays back to inactive after decaySeconds");
+
+// 6. All 5 levels validate & initialize cleanly
+for (let i = 0; i < LEVELS.length; i++) {
+  const lvl = LEVELS[i];
+  const lp = createPlayer(lvl);
+  const lm = createMechanicsState(lvl);
+  assert(lp.x === lvl.waypoints[0].x && lm.wheels.length >= 2 && lm.bridges.length >= 1, `Level ${lvl.id} (${lvl.name}) initializes cleanly`);
+}
+
+print(`G0567 Tests: ${passed} passed, ${failed} failed`);
+if (failed > 0) {
+  throw new Error(`${failed} test(s) failed`);
+}
