@@ -14,6 +14,7 @@ function createStars(count) {
 }
 
 const STARS = createStars(48);
+const MOTES = createStars(18);
 
 export function renderScene(ctx, { player, track = TRACK, mechanics = null, elapsed = 0 }) {
   ctx.save();
@@ -38,6 +39,17 @@ export function renderScene(ctx, { player, track = TRACK, mechanics = null, elap
     ctx.fillStyle = `rgba(190, 208, 248, ${s.a})`;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Drifting atmospheric motes
+  for (let i = 0; i < MOTES.length; i++) {
+    const m = MOTES[i];
+    const mx = (m.x + elapsed * (8 + (i % 4) * 3)) % LOGICAL_WIDTH;
+    const my = (m.y + Math.sin(elapsed * 0.7 + i) * 6 + LOGICAL_HEIGHT) % LOGICAL_HEIGHT;
+    ctx.fillStyle = "rgba(180, 204, 245, 0.14)";
+    ctx.beginPath();
+    ctx.arc(mx, my, m.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
