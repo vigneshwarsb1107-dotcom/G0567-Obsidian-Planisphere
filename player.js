@@ -11,6 +11,7 @@ export function createPlayer(track = TRACK) {
     vy: 0,
     speed: 0,
     lateralSpeed: 0,
+    driftIntensity: 0,
     radius: 12,
     progress: 0,
     finished: false,
@@ -111,6 +112,7 @@ export function updatePlayer(player, input, dt, track = TRACK, bridges = []) {
   }
 
   player.speed = Math.hypot(player.vx, player.vy);
+  player.driftIntensity = player.speed > 20 ? Math.min(1, player.lateralSpeed / 80) : 0;
   if (player.progress > 0.85 && isAtFinishGate(player.x, player.y, track)) {
     player.finished = true;
   }
