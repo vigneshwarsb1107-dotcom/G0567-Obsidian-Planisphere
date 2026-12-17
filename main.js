@@ -74,6 +74,7 @@ const state = {
   elapsed: 0,
   lastTimestamp: 0,
   dpr: 1,
+  confirmReset: false,
 };
 
 const input = createInputController({
@@ -205,7 +206,7 @@ function syncOverlay() {
     overlayKicker.textContent = isFinal ? "ALL 5 LEVELS CLEARED" : `LEVEL ${state.track.id} COMPLETE`;
     overlayTitle.textContent = isFinal ? "CAMPAIGN COMPLETE" : `${state.track.name.toUpperCase()} CLEARED`;
     overlayDesc.textContent = `Completed in ${state.elapsed.toFixed(1)}s.`;
-    btnPrimary.textContent = isFinal ? "REPLAY LEVEL" : "NEXT LEVEL";
+    btnPrimary.textContent = isFinal ? (state.confirmReset ? "CONFIRM NEW CAMPAIGN?" : "NEW CAMPAIGN") : "NEXT LEVEL";
     btnSecondary.textContent = "MAIN MENU";
     btnSecondary.hidden = false;
   } else if (state.mode === STATES.LOST) {
@@ -289,8 +290,18 @@ btnPrimary.addEventListener("click", () => {
   } else if (state.mode === STATES.WON) {
     if (state.levelIndex < LEVELS.length - 1) {
       state.levelIndex += 1;
+      restartSession();
+    } else if (!state.confirmReset) {
+      state.confirmReset = true;
+      syncOverlay();
+    } else {
+      state.confirmReset = false;
+      campaign.highestUnlocked = 0;
+      campaign.completed = [];
+      saveCampaign(campaign);
+      state.levelIndex = 0;
+      transitionTo(STATES.MENU);
     }
-    restartSession();
   } else {
     restartSession();
   }
