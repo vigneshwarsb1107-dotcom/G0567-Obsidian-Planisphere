@@ -97,7 +97,7 @@ export const LEVELS = [
     name: "Celestial Rush",
     accentColor: "#e07a5f",
     width: 70,
-    timeLimit: 50,
+    timeLimit: 55,
     waypoints: [
       { x: 110, y: 420 },
       { x: 110, y: 130 },
