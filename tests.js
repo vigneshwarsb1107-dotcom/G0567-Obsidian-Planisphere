@@ -88,6 +88,7 @@ const p60 = createPlayer(l1);
 for (let i = 0; i < 15; i++) updatePlayer(p30, { up: true, down: false, left: false, right: true }, 1 / 30, l1, []);
 for (let i = 0; i < 30; i++) updatePlayer(p60, { up: true, down: false, left: false, right: true }, 1 / 60, l1, []);
 assert(approx(p30.x, p60.x, 1.5) && approx(p30.y, p60.y, 1.5), "Substepping keeps 30fps and 60fps trajectories consistent");
+assert(p60.driftIntensity >= 0 && p60.driftIntensity <= 1, "driftIntensity stays normalized in [0, 1]");
 
 // Timed bridge decay
 const decayTrack = {
