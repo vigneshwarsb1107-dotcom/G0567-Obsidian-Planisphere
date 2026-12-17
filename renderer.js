@@ -234,6 +234,16 @@ export function renderScene(ctx, { player, track = TRACK, mechanics = null, elap
   if (mechanics && mechanics.hazards) {
     for (const h of mechanics.hazards) {
       ctx.save();
+      if (h.rangeX > 0 || h.rangeY > 0) {
+        ctx.strokeStyle = "rgba(220, 96, 96, 0.2)";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(h.baseX - h.rangeX, h.baseY - h.rangeY);
+        ctx.lineTo(h.baseX + h.rangeX, h.baseY + h.rangeY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
       const warnPulse = 0.6 + Math.sin(elapsed * 6) * 0.3;
       ctx.strokeStyle = `rgba(245, 140, 140, ${0.45 * warnPulse})`;
       ctx.lineWidth = 2;
