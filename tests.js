@@ -137,6 +137,11 @@ pWall.x = -500;
 updatePlayer(pWall, { up: false, down: false, left: false, right: false }, 1 / 60, l1, []);
 assert(pWall.speed < 200, "Wall-scrape damping reduces speed on boundary impact");
 
+// 10. Reverse steering & braking
+const pRev = createPlayer(l1);
+for (let i = 0; i < 15; i++) updatePlayer(pRev, { up: false, down: true, left: true, right: false }, 1 / 60, l1, []);
+assert(pRev.speed > 0 && pRev.angle !== createPlayer(l1).angle, "Braking/reverse and steering update craft state");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
