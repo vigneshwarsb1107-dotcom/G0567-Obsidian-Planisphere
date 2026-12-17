@@ -79,8 +79,13 @@ const state = {
 
 const input = createInputController({
   onPauseToggle: () => {
-    if (state.mode === STATES.PLAYING) transitionTo(STATES.PAUSED);
-    else if (state.mode === STATES.PAUSED) transitionTo(STATES.PLAYING);
+    if (state.mode === STATES.PLAYING) {
+      audio.playPause(true);
+      transitionTo(STATES.PAUSED);
+    } else if (state.mode === STATES.PAUSED) {
+      audio.playPause(false);
+      transitionTo(STATES.PLAYING);
+    }
   },
   onRestart: () => {
     if (state.mode !== STATES.MENU) restartSession();

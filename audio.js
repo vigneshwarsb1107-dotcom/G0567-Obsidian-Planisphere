@@ -61,6 +61,7 @@ export function createAudio() {
     playBridgeActive: () => tone(330, 520, 0.28, "triangle", 0.18, "bridge", 200),
     playMismatch: () => tone(190, 140, 0.14, "sawtooth", 0.12, "mismatch", 300),
     playLowTime: () => tone(520, 480, 0.08, "sine", 0.08, "lowtime", 900),
+    playPause: (paused) => tone(paused ? 320 : 240, paused ? 220 : 340, 0.1, "sine", 0.1, "pause", 120),
     playHazardHit: () => tone(150, 55, 0.3, "sawtooth", 0.18, "hit", 250),
     playVictory: (isFinal) => tone(392, isFinal ? 784 : 587, 0.38, "triangle", 0.2, "win", 300),
   };
