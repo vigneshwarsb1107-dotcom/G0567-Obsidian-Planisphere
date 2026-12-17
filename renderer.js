@@ -253,6 +253,18 @@ export function renderScene(ctx, { player, track = TRACK, mechanics = null, elap
     ctx.translate(player.x, player.y);
     ctx.rotate(player.angle);
 
+    // Thruster flame scaled by speed
+    if (player.speed > 25) {
+      const flameLen = 6 + Math.min(14, player.speed * 0.05);
+      ctx.fillStyle = "rgba(156, 196, 255, 0.65)";
+      ctx.beginPath();
+      ctx.moveTo(-8, -4);
+      ctx.lineTo(-8 - flameLen, 0);
+      ctx.lineTo(-8, 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     ctx.fillStyle = "#c8d6f5";
     ctx.strokeStyle = "#6d88c4";
     ctx.lineWidth = 2;
