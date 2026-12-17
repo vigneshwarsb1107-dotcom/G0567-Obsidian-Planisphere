@@ -150,6 +150,14 @@ misMech.wheels[1].polarity = "+";
 updateMechanics(misMech, p, 1 / 60);
 assert(misMech.bridges[0].mismatch === true, "Same-polarity aligned wheels set bridge mismatch flag");
 
+// 12. Inactive bridge blocks player traversal
+const pBridge = createPlayer(l1);
+const bTarget = l1.bridges[0];
+pBridge.x = bTarget.x;
+pBridge.y = bTarget.y;
+updatePlayer(pBridge, { up: true, down: false, left: false, right: false }, 1 / 60, l1, [{ ...bTarget, state: "inactive" }]);
+assert(pBridge.x !== bTarget.x || pBridge.y !== bTarget.y, "Inactive bridge pushes player out of gap");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
