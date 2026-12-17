@@ -147,12 +147,14 @@ function syncHud() {
     hudProgress.classList.toggle("is-urgent", timeLeft !== null && timeLeft <= 10);
   }
   if (hudObjective) {
+    const activeBridges = state.mechanics.bridges.filter((b) => b.state === "active").length;
+    const totalBridges = state.mechanics.bridges.length;
     if (state.mode === STATES.WON) {
       hudObjective.textContent = "Course Complete";
-    } else if (state.mechanics.bridges.every((b) => b.state === "active")) {
+    } else if (activeBridges === totalBridges) {
       hudObjective.textContent = "Reach Finish Gate";
     } else {
-      hudObjective.textContent = "Align Star Wheels [E/Q]";
+      hudObjective.textContent = `Align Wheels (${activeBridges}/${totalBridges} Bridges)`;
     }
   }
 }
