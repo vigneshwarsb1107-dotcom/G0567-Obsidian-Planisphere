@@ -111,6 +111,19 @@ for (let i = 0; i < LEVELS.length; i++) {
   assert(isAtFinishGate(fwp.x, fwp.y, lvl), `Level ${lvl.id} finish gate reachable at final waypoint`);
 }
 
+// 7. Hazard movement & collision detection
+const l4 = LEVELS[3];
+const hMech = createMechanicsState(l4);
+const hPlayer = createPlayer(l4);
+const h0x = hMech.hazards[0].x;
+const h0y = hMech.hazards[0].y;
+updateMechanics(hMech, hPlayer, 0.05);
+assert(hMech.hazards[0].x !== h0x || hMech.hazards[0].y !== h0y, "Hazard moves deterministically");
+hPlayer.x = hMech.hazards[0].x;
+hPlayer.y = hMech.hazards[0].y;
+updateMechanics(hMech, hPlayer, 0.016);
+assert(hMech.hazardHit === true, "Hazard collision sets hazardHit flag");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
