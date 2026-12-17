@@ -141,8 +141,10 @@ function syncHud() {
   if (hudLevel) hudLevel.textContent = `L${state.track.id}: ${state.track.name.toUpperCase()}`;
   if (hudSpeed) hudSpeed.textContent = `${Math.round(state.player.speed)}`;
   if (hudProgress) {
-    const timeStr = state.track.timeLimit ? ` • ${Math.max(0, state.track.timeLimit - state.elapsed).toFixed(0)}s` : "";
+    const timeLeft = state.track.timeLimit ? Math.max(0, state.track.timeLimit - state.elapsed) : null;
+    const timeStr = timeLeft !== null ? ` • ${timeLeft.toFixed(0)}s` : "";
     hudProgress.textContent = `${Math.round(state.player.progress * 100)}%${timeStr}`;
+    hudProgress.classList.toggle("is-urgent", timeLeft !== null && timeLeft <= 10);
   }
   if (hudObjective) {
     if (state.mode === STATES.WON) {

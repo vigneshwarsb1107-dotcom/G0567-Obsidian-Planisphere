@@ -105,6 +105,10 @@ body {
   color: #c8d6f5;
 }
 
+.metric-value.is-urgent {
+  color: #f58a8a;
+}
+
 .canvas-stage {
   position: relative;
   flex: 1 1 auto;
