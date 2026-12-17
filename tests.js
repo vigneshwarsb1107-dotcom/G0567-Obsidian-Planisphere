@@ -130,6 +130,13 @@ for (const lvl of LEVELS) {
   assert(lvl.waypoints.every((wp) => Number.isFinite(wp.x) && Number.isFinite(wp.y)), `Level ${lvl.id} waypoints are finite`);
 }
 
+// 9. Wall-scrape damping
+const pWall = createPlayer(l1);
+pWall.vx = 200;
+pWall.x = -500;
+updatePlayer(pWall, { up: false, down: false, left: false, right: false }, 1 / 60, l1, []);
+assert(pWall.speed < 200, "Wall-scrape damping reduces speed on boundary impact");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
