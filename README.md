@@ -12,7 +12,13 @@ A 2D celestial racing and puzzle game built with HTML5 Canvas, CSS3, and Vanilla
   5. **Final Eclipse** — `65s` time limit, 3 star-wheels, 2 bridges, and 2 moving hazards.
 - **Star-Wheel & Polarity Mechanics:** Rotate nearby wheels (`E` / `Q`) to align target indicators and pair opposite polarities (`+` and `-`) to deploy bridges.
 - **Procedural Web Audio:** Synthesized sound effects for wheel rotation, alignment, bridge activation, hazard hits, and victory, with mute persistence.
-- **Campaign Persistence:** `localStorage` save progress (`obsidian_planisphere_save_v1`) with sequential unlocking.
+- **Campaign Persistence:** `localStorage` save progress (`obsidian_planisphere_save_v1`) with sequential unlocking and per-level best-time tracking.
+
+## Testing
+
+```bash
+jsc -m tests.js
+```
 
 ## Controls
 
