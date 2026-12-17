@@ -111,7 +111,7 @@ export function updatePlayer(player, input, dt, track = TRACK, bridges = []) {
     remaining -= step;
   }
 
-  player.speed = Math.hypot(player.vx, player.vy);
+  player.speed = player.vx === 0 && player.vy === 0 ? 0 : Math.hypot(player.vx, player.vy);
   player.driftIntensity = player.speed > 20 ? Math.min(1, player.lateralSpeed / 80) : 0;
   if (player.progress > 0.85 && isAtFinishGate(player.x, player.y, track)) {
     player.finished = true;
