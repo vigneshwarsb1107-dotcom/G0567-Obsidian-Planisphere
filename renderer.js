@@ -144,6 +144,11 @@ export function renderScene(ctx, { player, track = TRACK, mechanics = null, elap
         ctx.lineWidth = 2;
         ctx.fillRect(bx, by, b.width, b.height);
         ctx.strokeRect(bx, by, b.width, b.height);
+        ctx.strokeStyle = "rgba(200, 224, 255, 0.25)";
+        ctx.beginPath();
+        ctx.moveTo(bx, b.y);
+        ctx.lineTo(bx + b.width, b.y);
+        ctx.stroke();
       } else {
         ctx.fillStyle = "rgba(6, 7, 12, 0.92)";
         ctx.strokeStyle = b.state === "transitioning" ? "#9cb4e8" : "rgba(210, 120, 120, 0.55)";
