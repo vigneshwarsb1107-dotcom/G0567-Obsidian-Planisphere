@@ -142,6 +142,14 @@ const pRev = createPlayer(l1);
 for (let i = 0; i < 15; i++) updatePlayer(pRev, { up: false, down: true, left: true, right: false }, 1 / 60, l1, []);
 assert(pRev.speed > 0 && pRev.angle !== createPlayer(l1).angle, "Braking/reverse and steering update craft state");
 
+// 11. Polarity mismatch flag
+const misMech = createMechanicsState(l1);
+misMech.wheels[0].aligned = true;
+misMech.wheels[1].aligned = true;
+misMech.wheels[1].polarity = "+";
+updateMechanics(misMech, p, 1 / 60);
+assert(misMech.bridges[0].mismatch === true, "Same-polarity aligned wheels set bridge mismatch flag");
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
