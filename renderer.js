@@ -77,7 +77,7 @@ export function renderScene(ctx, { player, track = TRACK, mechanics = null, elap
   ctx.stroke();
 
   // Subtle etched centerline
-  ctx.strokeStyle = "rgba(148, 168, 212, 0.18)";
+  ctx.strokeStyle = track.accentColor ? `${track.accentColor}33` : "rgba(148, 168, 212, 0.18)";
   ctx.lineWidth = 2;
   ctx.setLineDash([12, 14]);
   ctx.stroke();
