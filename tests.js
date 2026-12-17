@@ -165,6 +165,14 @@ pActiveB.y = bTarget.y;
 updatePlayer(pActiveB, { up: false, down: false, left: false, right: false }, 1 / 60, l1, [{ ...bTarget, state: "active" }]);
 assert(approx(pActiveB.x, bTarget.x, 1) && approx(pActiveB.y, bTarget.y, 1), "Active bridge allows player traversal");
 
+// 14. Validate starWheel & bridge references across all 5 levels
+for (const lvl of LEVELS) {
+  const wheelIds = new Set(lvl.starWheels.map((w) => w.id));
+  for (const b of lvl.bridges) {
+    assert(b.requiredWheels.every((id) => wheelIds.has(id)), `Level ${lvl.id} bridge ${b.id} references valid wheels`);
+  }
+}
+
 print(`G0567 Tests: ${passed} passed, ${failed} failed`);
 if (failed > 0) {
   throw new Error(`${failed} test(s) failed`);
